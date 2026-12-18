@@ -1,19 +1,20 @@
 # hypr-cava-visualizer
 
-A real-time audio visualizer for [Hyprland](https://hyprland.org/) that renders smooth bezier curves with animated color gradients on your desktop background.
+A real-time audio visualizer for [Hyprland](https://hyprland.org/) that renders audio-reactive visuals with animated color gradients on your desktop background.
 
 It uses [cava](https://github.com/karlstav/cava) for audio capture, GTK4 for rendering, and [gtk4-layer-shell](https://github.com/wmww/gtk4-layer-shell) to draw on a Wayland layer surface — behind your windows but above your wallpaper.
 
 <!-- Add a screenshot: place it in the repo as screenshot.png and uncomment below -->
 <!-- ![screenshot](screenshot.png) -->
 
-> The visualizer draws smooth, flowing curves across the full width of your monitor. Colors animate as a shifting gradient using your three theme colors, with a saturation-boosted glow near the center line. In mirror mode (default), the curves are reflected vertically.
+> The visualizer can render smooth flowing curves, vertical bars, or a radial bar ring. Colors animate as a shifting gradient using your three theme colors, with an optional saturation-boosted center glow. In `center` mode (default), curve and bars themes can be mirrored vertically; in `top`/`bottom` mode they anchor to the screen edge and expand inward.
 
 ## Features
 
-- Smooth bezier curve rendering (not blocky bars)
-- Three-color animated gradient with configurable speed
-- Vertical mirror mode
+- Multiple visualization themes: `curve` (smooth bezier), `bars` (vertical bars), and `radial` (circular bars)
+- Position control for `curve`/`bars`: `center` (default), `top`, or `bottom`
+- Three-color animated gradient with configurable speed and direction (`horizontal` or `vertical`)
+- Vertical mirror mode (for `curve` and `bars` in `center` position)
 - Saturation-boosted center glow effect (configurable intensity)
 - Fade in/out on silence with configurable speed
 - Automatic framerate detection from monitor refresh rate
@@ -84,11 +85,14 @@ hypr-cava-visualizer [OPTIONS]
 
 | Option | Default | Description |
 |---|---|---|
-| `--bars N` | `50` | Number of visualization bars |
+| `--bars N` | `50` | Number of visualization bars/samples |
+| `--theme THEME` | `curve` | Visualization theme: `curve`, `bars`, `radial` |
+| `--position POS` | `center` | Position for `curve`/`bars`: `center`, `top`, `bottom` (`radial` stays centered) |
+| `--gradient-direction DIR` | `horizontal` | Gradient direction: `horizontal` or `vertical` |
 | `--framerate N` | `0` (auto) | Target framerate. `0` = auto-detect from monitor refresh rate |
-| `--height-pct N` | `20` | Visualization height as percentage of monitor height |
+| `--height-pct N` | `20` | Visualization size as percentage of monitor height (band height for `curve`/`bars`, radial scale for `radial`) |
 | `--opacity N` | `0.55` | Fill opacity (0-1) |
-| `--mirror` / `--no-mirror` | `--mirror` | Vertical mirroring |
+| `--mirror` / `--no-mirror` | `--mirror` | Vertical mirroring (`curve` and `bars` in `center` position only) |
 | `--monstercat` / `--no-monstercat` | `--monstercat` | Monstercat smoothing in cava |
 | `--noise-reduction N` | `0.50` | Cava noise reduction (0-1) |
 | `--sensitivity N` | `150` | Cava sensitivity |
@@ -112,6 +116,36 @@ Default warm palette:
 
 ```sh
 hypr-cava-visualizer
+```
+
+Vertical bars theme:
+
+```sh
+hypr-cava-visualizer --theme=bars --bars 64
+```
+
+Bottom bars with vertical gradient (primary at bottom, tertiary at top):
+
+```sh
+hypr-cava-visualizer --theme=bars --position=bottom --gradient-direction=vertical --bars 64
+```
+
+Top bars with vertical gradient:
+
+```sh
+hypr-cava-visualizer --theme=bars --position=top --gradient-direction=vertical --bars 64
+```
+
+Radial bars theme (circular):
+
+```sh
+hypr-cava-visualizer --theme=radial --bars 80 --height-pct 30 --opacity 0.7
+```
+
+Radial with vertical (radial-depth) gradient:
+
+```sh
+hypr-cava-visualizer --theme=radial --gradient-direction=vertical --bars 80
 ```
 
 Custom neon colors with higher opacity:
