@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `--theme` option with `curve` (default), `bars`, and `radial` visualization styles
+- Vertical bars theme (`--theme=bars`) using the configured `--bars` count
+- Radial/circular bars theme (`--theme=radial`) using the configured `--bars` count
+- `--position` option (`center` default, `top`, `bottom`) to anchor curve/bars to the screen edge
+- `--gradient-direction` option (`horizontal` default, `vertical`) with base-to-tip color flow
+- README and Hyprland config examples for the new themes
+
 ## 0.2.0 — 2026-04-07
 
 ### Added
